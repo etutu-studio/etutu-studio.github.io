@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEE22 Studio</title>
+<meta name="description" content="마법사와 기사, 오늘도 평타. 혼자 만드는 게임들이에요.">
+<meta property="og:title" content="LEE22 Studio">
+<meta property="og:description" content="마법사와 기사 · 오늘도 평타">
+<meta property="og:image" content="https://etutu-studio.github.io/lee22/og.jpg">
+<meta name="theme-color" content="#0c1330">
+<link rel="icon" href="lee22.png">
+<style>
+@font-face { font-family: "Batang"; src: url(batang.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Garamond"; src: url(garamond.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Sung"; src: url(sung.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Han"; src: url(han.woff) format("woff"); font-display: swap; }
+:root {
+  --night: #0c1330; --mist: #d5dcf2; --scroll: #f2c879; --ember: #fff3d9;
+  --yellow: #ffc93c; --ink: #1b1b1f; --cream: #fff7e6;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--yellow); }
+body { min-height: 100svh; display: grid; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* 마법사와 기사: 밤 */
+.mage { position: relative; background: var(--night); color: var(--mist); font-family: Batang, serif; }
+html[lang="en"] .mage { font-family: Garamond, serif; font-variant-numeric: lining-nums; }
+html[lang="zh-Hant"] .mage { font-family: Sung, serif; word-break: normal; }
+.mage .art { width: 100%; aspect-ratio: 56 / 62; background: url(hero-m.webp) 50% 0 / cover; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.studio { position: absolute; z-index: 2; top: max(16px, env(safe-area-inset-top)); left: 20px; display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ember); }
+.studio img { width: 36px; height: 36px; border-radius: 50%; }
+.mage .say { position: relative; padding: 0 24px 44px; margin-top: -104px; max-width: 520px; }
+.logo { position: relative; width: min(300px, 82%); margin: 0 0 14px -10px; }
+.logo img { width: 100%; height: auto; }
+.logo .glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .85; }
+p { text-wrap: pretty; }
+.mage p { font-size: 18px; line-height: 1.65; color: var(--ember); }
+html[lang="en"] .mage p { font-size: 21px; line-height: 1.4; }
+.mage p + p { margin-top: 6px; font-size: 15px; color: var(--mist); }
+html[lang="en"] .mage p + p { font-size: 18px; }
+
+.get { display: grid; gap: 10px; margin-top: 24px; }
+.get a, .get span { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 16px; text-align: center; }
+.mage .get a { border-radius: 6px; border: 1px solid var(--scroll); color: var(--scroll); font-size: 18px; }
+.mage .get a.mine { background: var(--scroll); color: #241703; }
+.mage .get span { color: var(--mist); font-size: 16px; border-radius: 6px; border: 1px dashed #56618c; }
+html[lang="en"] .mage .get a { font-size: 21px; } html[lang="en"] .mage .get span { font-size: 18px; }
+
+/* 오늘도 평타: 노란 사무실 */
+.office { position: relative; overflow: hidden; background: var(--yellow) repeating-linear-gradient(135deg, transparent 0 11px, #f7bd2c 11px 22px); color: var(--ink); padding: 40px 24px max(48px, env(safe-area-inset-bottom)); font-family: Han, "Apple SD Gothic Neo", "Noto Sans KR", "PingFang TC", sans-serif; }
+.office h2 { font-family: Han, sans-serif; font-weight: 400; font-size: 54px; line-height: 1; -webkit-text-stroke: 10px var(--cream); paint-order: stroke fill; margin-left: 4px; }
+.shots { display: flex; margin: 26px 0 24px; }
+.shots img { width: 37%; aspect-ratio: 1; border: 5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.shots img:nth-child(1) { transform: rotate(-3deg); } .shots img:nth-child(2) { transform: rotate(2.5deg) translateY(9px); margin-left: -4%; z-index: 1; } .shots img:nth-child(3) { transform: rotate(-1.5deg); margin-left: -5%; }
+html[lang="zh-Hant"] .office { font-weight: 700; }
+.office p { font-size: 18px; line-height: 1.5; max-width: 26em; }
+.office .get a { background: #fff; border: 3px solid var(--ink); border-radius: 13px; box-shadow: 4px 4px 0 var(--ink); font-size: 18px; }
+.office .get a.mine { background: var(--ink); color: var(--yellow); box-shadow: 4px 4px 0 #a87800; }
+.office .get a:active { transform: translate(4px, 4px); box-shadow: none; }
+.quiz { display: inline-block; margin-top: 24px; font-size: 17px; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+html:not([lang="ko"]) .quiz { display: none; }
+:focus-visible { outline: 3px solid #8f9bff; outline-offset: 3px; }
+.office :focus-visible { outline-color: #2447d8; }
+
+.langs { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: 12px; display: flex; font: 14px/1 -apple-system, "Noto Sans KR", sans-serif; }
+.langs button { appearance: none; background: none; border: 0; color: var(--mist); font: inherit; min-height: 40px; padding: 0 9px; cursor: pointer; }
+.langs button[aria-pressed="true"] { color: var(--scroll); text-decoration: underline; text-underline-offset: 5px; }
+
+@media (min-width: 860px) {
+  body { grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr); }
+  .mage { display: flex; align-items: flex-end; min-height: 100svh; }
+  .mage .art { position: absolute; inset: 0; aspect-ratio: auto; background: linear-gradient(transparent 34%, #0a1029e6 78%), url(hero-d.webp) 58% 30% / cover; -webkit-mask-image: none; mask-image: none; }
+  .mage .say { margin: 0; padding: 0 56px 56px; max-width: 640px; }
+  .logo { width: 380px; }
+  .mage .get { grid-template-columns: 1fr 1fr; }
+  .studio { left: 56px; top: 28px; } .langs { top: 26px; right: 20px; }
+  .office { display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 48px; }
+  .office h2 { font-size: 68px; }
+}
+</style>
+</head>
+<body>
+<main class="mage">
+  <div class="art" role="img" data-alt="art"></div>
+  <div class="studio"><img src="lee22.png" alt="" width="36" height="36">LEE22 Studio</div>
+  <div class="langs"><button data-l="ko">한국어</button><button data-l="zh-Hant">繁體</button><button data-l="en">English</button></div>
+  <div class="say">
+    <h1 class="logo"><img id="logo" src="logo_ko.webp" alt="마법사와 기사" width="1024" height="527"><img class="glow" id="glow" src="logo_ko_glow.webp" alt=""></h1>
+    <p data-t="m1"></p><p data-t="m2"></p>
+    <div class="get" id="mget"></div>
+  </div>
+</main>
+<section class="office">
+  <h2>오늘도<br>평타</h2>
+  <div class="shots" aria-hidden="true"><img src="o1.webp" alt=""><img src="o2.webp" alt=""><img src="o3.webp" alt=""></div>
+  <p data-t="o1"></p>
+  <div class="get" id="oget"></div>
+  <a class="quiz" href="../type/">직장인 유형 테스트도 해보기</a>
+</section>
+<script>
+var LIVE = { ios: false, android: false };
+var T = {
+  ko: { m1: "칼을 못 드는 마법사가 기사들을 고용해서 같이 싸우는 3D 액션 RPG예요.", m2: "1장은 끝까지 무료예요. 2~5장은 한 번만 결제하면 다 열려요. 광고랑 가챠는 없어요.", ios: "App Store에서 받기", android: "Google Play에서 받기", iosWait: "아이폰은 12월 28일에 나와요", androidWait: "안드로이드는 곧 나와요", o1: "앱을 꺼 두면 월급이 쌓여요. 수습부터 임원까지, 아니면 치킨집까지.", art: "별자리가 그려진 계약서 앞에서 지팡이를 든 마법사 엘린", name: "마법사와 기사" },
+  "zh-Hant": { m1: "主角是個連劍都揮不動的魔法師，只好僱一群騎士一起打的 3D 動作 RPG。", m2: "第 1 章免費，第 2～5 章買一次就全開。沒廣告也沒轉蛋。", ios: "前往 App Store 下載", android: "前往 Google Play 下載", iosWait: "iOS 版 12 月 28 日上市", androidWait: "Android 版即將推出", o1: "韓國上班族放置遊戲。只有韓文版，目前只在韓國上架。", art: "魔法師艾琳舉著法杖，站在畫著星座的契約前", name: "魔法師與騎士" },
+  en: { m1: "You're a mage who can't even swing a sword, so you hire knights to fight with you. A 3D action RPG.", m2: "Chapter 1 is free. One purchase unlocks 2 to 5. No ads, no gacha.", ios: "Get it on the App Store", android: "Get it on Google Play", iosWait: "On iPhone December 28", androidWait: "Android is coming soon", o1: "An idle game about Korean office life. It's in Korean and only on the Korean stores.", art: "Elin the mage raising her staff in front of a contract drawn with constellations", name: "The Mage & the Knights" }
+};
+var CC = { ko: "kr", "zh-Hant": "tw", en: "us" }, HL = { ko: "ko", "zh-Hant": "zh-TW", en: "en" }, LG = { ko: "ko", "zh-Hant": "zh_TW", en: "en" };
+var ua = navigator.userAgent, isDroid = /Android/i.test(ua), $ = function (s) { return document.querySelector(s); };
+function box(el, l, items) {
+  if (isDroid) items.reverse();
+  el.textContent = "";
+  items.forEach(function (it, i) {
+    var e = document.createElement(it.url ? "a" : "span");
+    if (it.url) e.href = it.url;
+    e.textContent = it.text; el.appendChild(e);
+  });
+  var a = el.querySelector("a"); if (a) a.className = "mine";
+}
+function show(l) {
+  var t = T[l]; document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+  $(".art").setAttribute("aria-label", t.art);
+  $("#logo").src = "logo_" + LG[l] + ".webp"; $("#logo").alt = t.name; $("#glow").src = "logo_" + LG[l] + "_glow.webp";
+  document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+  var play = "https://play.google.com/store/apps/details?hl=" + HL[l] + "&referrer=utm_source%3Dlee22%26utm_medium%3Dlink&id=";
+  box($("#mget"), l, [
+    { text: LIVE.ios ? t.ios : t.iosWait, url: LIVE.ios && "https://apps.apple.com/" + CC[l] + "/app/id6843203036" },
+    { text: LIVE.android ? t.android : t.androidWait, url: LIVE.android && play + "com.pyeongta.wizardknight" }]);
+  box($("#oget"), l, [
+    { text: t.ios, url: "https://apps.apple.com/kr/app/id6830639137" },
+    { text: t.android, url: play + "com.pyeongta.pyeongta" }]);
+}
+var q = new URLSearchParams(location.search).get("l"), n = (q || navigator.language || "ko").toLowerCase();
+show(/^ko/.test(n) ? "ko" : /^zh/.test(n) ? "zh-Hant" : "en");
+document.querySelectorAll(".langs button").forEach(function (b) { b.onclick = function () { show(b.dataset.l); }; });
+</script>
+</body>
+</html>
