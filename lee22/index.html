@@ -48,6 +48,8 @@ html[lang="en"] .mage p + p { font-size: 18px; }
 .mage .get a.mine { background: var(--scroll); color: #241703; }
 .mage .get span { color: var(--mist); font-size: 16px; border-radius: 6px; border: 1px dashed #56618c; }
 html[lang="en"] .mage .get a { font-size: 21px; } html[lang="en"] .mage .get span { font-size: 18px; }
+.mage .yt { display: inline-block; margin-top: 14px; padding: 8px 0; font-size: 17px; color: var(--ember); text-decoration: underline; text-decoration-color: var(--scroll); text-underline-offset: 6px; }
+html[lang="en"] .mage .yt { font-size: 20px; }
 
 /* 오늘도 평타: 노란 사무실 */
 .office { position: relative; overflow: hidden; background: var(--yellow) repeating-linear-gradient(135deg, transparent 0 11px, #f7bd2c 11px 22px); color: var(--ink); padding: 40px 24px max(48px, env(safe-area-inset-bottom)); font-family: Han, "Apple SD Gothic Neo", "Noto Sans KR", "PingFang TC", sans-serif; }
@@ -91,6 +93,7 @@ html:not([lang="ko"]) .quiz { display: none; }
     <h1 class="logo"><img id="logo" src="logo_ko.webp" alt="마법사와 기사" width="1024" height="527"><img class="glow" id="glow" src="logo_ko_glow.webp" alt=""></h1>
     <p data-t="m1"></p><p data-t="m2"></p>
     <div class="get" id="mget"></div>
+    <a class="yt" href="https://www.youtube.com/@LEE22Studio" data-t="yt"></a>
   </div>
 </main>
 <section class="office">
@@ -103,9 +106,9 @@ html:not([lang="ko"]) .quiz { display: none; }
 <script>
 var LIVE = { ios: false, android: false };
 var T = {
-  ko: { m1: "칼을 못 드는 마법사가 기사들을 고용해서 같이 싸우는 3D 액션 RPG예요.", m2: "1장은 끝까지 무료예요. 2~5장은 한 번만 결제하면 다 열려요. 광고랑 가챠는 없어요.", ios: "App Store에서 받기", android: "Google Play에서 받기", iosWait: "아이폰은 12월 28일에 나와요", androidWait: "안드로이드는 곧 나와요", o1: "앱을 꺼 두면 월급이 쌓여요. 수습부터 임원까지, 아니면 치킨집까지.", art: "별자리가 그려진 계약서 앞에서 지팡이를 든 마법사 엘린", name: "마법사와 기사" },
-  "zh-Hant": { m1: "主角是個連劍都揮不動的魔法師，只好僱一群騎士一起打的 3D 動作 RPG。", m2: "第 1 章免費，第 2～5 章買一次就全開。沒廣告也沒轉蛋。", ios: "前往 App Store 下載", android: "前往 Google Play 下載", iosWait: "iOS 版 12 月 28 日上市", androidWait: "Android 版即將推出", o1: "韓國上班族放置遊戲。只有韓文版，目前只在韓國上架。", art: "魔法師艾琳舉著法杖，站在畫著星座的契約前", name: "魔法師與騎士" },
-  en: { m1: "You're a mage who can't even swing a sword, so you hire knights to fight with you. A 3D action RPG.", m2: "Chapter 1 is free. One purchase unlocks 2 to 5. No ads, no gacha.", ios: "Get it on the App Store", android: "Get it on Google Play", iosWait: "On iPhone December 28", androidWait: "Android is coming soon", o1: "An idle game about Korean office life. It's in Korean and only on the Korean stores.", art: "Elin the mage raising her staff in front of a contract drawn with constellations", name: "The Mage & the Knights" }
+  ko: { m1: "칼을 못 드는 마법사가 기사들을 고용해서 같이 싸우는 3D 액션 RPG예요.", m2: "1장은 끝까지 무료예요. 2~5장은 한 번만 결제하면 다 열려요. 광고랑 가챠는 없어요.", ios: "App Store에서 받기", android: "Google Play에서 받기", iosWait: "아이폰은 12월 28일에 나와요", androidWait: "안드로이드는 곧 나와요", o1: "앱을 꺼 두면 월급이 쌓여요. 수습부터 임원까지, 아니면 치킨집까지.", art: "별자리가 그려진 계약서 앞에서 지팡이를 든 마법사 엘린", name: "마법사와 기사", yt: "유튜브에서 게임 장면 보기" },
+  "zh-Hant": { m1: "主角是個連劍都揮不動的魔法師，只好僱一群騎士一起打的 3D 動作 RPG。", m2: "第 1 章免費，第 2～5 章買一次就全開。沒廣告也沒轉蛋。", ios: "前往 App Store 下載", android: "前往 Google Play 下載", iosWait: "iOS 版 12 月 28 日上市", androidWait: "Android 版即將推出", o1: "韓國上班族放置遊戲。只有韓文版，目前只在韓國上架。", art: "魔法師艾琳舉著法杖，站在畫著星座的契約前", name: "魔法師與騎士", yt: "在 YouTube 看遊戲影片" },
+  en: { m1: "You're a mage who can't even swing a sword, so you hire knights to fight with you. A 3D action RPG.", m2: "Chapter 1 is free. One purchase unlocks 2 to 5. No ads, no gacha.", ios: "Get it on the App Store", android: "Get it on Google Play", iosWait: "On iPhone December 28", androidWait: "Android is coming soon", o1: "An idle game about Korean office life. It's in Korean and only on the Korean stores.", art: "Elin the mage raising her staff in front of a contract drawn with constellations", name: "The Mage & the Knights", yt: "Watch gameplay on YouTube" }
 };
 var CC = { ko: "kr", "zh-Hant": "tw", en: "us" }, HL = { ko: "ko", "zh-Hant": "zh-TW", en: "en" }, LG = { ko: "ko", "zh-Hant": "zh_TW", en: "en" };
 var ua = navigator.userAgent, isDroid = /Android/i.test(ua), $ = function (s) { return document.querySelector(s); };
